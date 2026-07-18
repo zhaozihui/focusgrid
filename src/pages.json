@@ -3,7 +3,7 @@
     {
       "path": "pages/index/index",
       "style": {
-        "navigationBarTitleText": "专注力训练"
+        "navigationBarTitleText": "专注训练"
       }
     },
     {
@@ -31,6 +31,18 @@
       }
     },
     {
+      "path": "pages/games/ball-position/ball-position",
+      "style": {
+        "navigationBarTitleText": "球位置记忆"
+      }
+    },
+    {
+      "path": "pages/games/ball-track/ball-track",
+      "style": {
+        "navigationBarTitleText": "球位置追踪"
+      }
+    },
+    {
       "path": "pages/result/result",
       "style": {
         "navigationBarTitleText": "训练结果"
@@ -45,27 +57,24 @@
   ],
   "globalStyle": {
     "navigationBarTextStyle": "white",
-    "navigationBarTitleText": "专注力训练",
-    "navigationBarBackgroundColor": "#4A90E2",
-    "backgroundColor": "#F5F7FA"
+    "navigationBarTitleText": "专注训练",
+    "navigationBarBackgroundColor": "#6366F1",
+    "backgroundColor": "#F9FAFB",
+    "navigationStyle": "custom"
   },
   "tabBar": {
-    "color": "#999999",
-    "selectedColor": "#4A90E2",
+    "color": "#9CA3AF",
+    "selectedColor": "#6366F1",
     "backgroundColor": "#ffffff",
-    "borderStyle": "black",
+    "borderStyle": "white",
     "list": [
       {
         "pagePath": "pages/index/index",
-        "text": "训练",
-        "iconPath": "static/images/train.png",
-        "selectedIconPath": "static/images/train-active.png"
+        "text": "训练"
       },
       {
         "pagePath": "pages/profile/profile",
-        "text": "我的",
-        "iconPath": "static/images/profile.png",
-        "selectedIconPath": "static/images/profile-active.png"
+        "text": "我的"
       }
     ]
   }
