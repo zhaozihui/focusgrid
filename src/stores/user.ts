@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 
 export const useUserStore = defineStore('user', () => {
   const openid = ref('')
@@ -9,6 +9,17 @@ export const useUserStore = defineStore('user', () => {
   const totalPlayTime = ref(0)
   const level = ref('新手')
   const checkInDays = ref(0)
+  const lastCheckInDate = ref('')
+
+  // 今日训练状态
+  const todayTrainings = ref<string[]>([])
+  const todayScore = ref(0)
+
+  // 是否已打卡
+  const isCheckedInToday = computed(() => {
+    const today = new Date().toDateString()
+    return lastCheckInDate.value === today
+  })
 
   const setUserInfo = (info: {
     openid?: string
@@ -28,6 +39,7 @@ export const useUserStore = defineStore('user', () => {
 
   const addScore = (score: number) => {
     totalScore.value += score
+    todayScore.value += score
     updateLevel()
   }
 
@@ -41,7 +53,27 @@ export const useUserStore = defineStore('user', () => {
   }
 
   const checkIn = () => {
-    checkInDays.value++
+    const today = new Date().toDateString()
+    if (lastCheckInDate.value !== today) {
+      checkInDays.value++
+      lastCheckInDate.value = today
+    }
+  }
+
+  // 添加今日训练记录
+  const addTodayTraining = (gameType: string) => {
+    if (!todayTrainings.value.includes(gameType)) {
+      todayTrainings.value.push(gameType)
+    }
+  }
+
+  // 重置今日数据（新的一天）
+  const resetTodayData = () => {
+    const today = new Date().toDateString()
+    if (lastCheckInDate.value !== today) {
+      todayTrainings.value = []
+      todayScore.value = 0
+    }
   }
 
   return {
@@ -52,9 +84,15 @@ export const useUserStore = defineStore('user', () => {
     totalPlayTime,
     level,
     checkInDays,
+    lastCheckInDate,
+    isCheckedInToday,
+    todayTrainings,
+    todayScore,
     setUserInfo,
     addPlayTime,
     addScore,
-    checkIn
+    checkIn,
+    addTodayTraining,
+    resetTodayData
   }
 })

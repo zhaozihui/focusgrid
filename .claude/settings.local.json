@@ -2,7 +2,21 @@
   "permissions": {
     "allow": [
       "Bash(git init *)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git remote *)",
+      "Bash(git branch *)",
+      "Bash(git push *)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(cat C:\\\\\\\\Users\\\\\\\\zhao0\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\claude\\\\\\\\D--AI-focusgrid\\\\\\\\4602b40d-5115-495d-98fd-c58b3a37a951\\\\\\\\tasks\\\\\\\\bsiefz53v.output)",
+      "Bash(node -e ' *)",
+      "Bash(git config *)",
+      "Bash(npx *)",
+      "Bash(npm view *)",
+      "Bash(npm ls *)",
+      "Bash(npm cache *)",
+      "Bash(npm init *)"
     ]
   }
 }

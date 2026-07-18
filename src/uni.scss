@@ -1,18 +1,32 @@
 /* uni-app 全局样式变量 */
 
-/* 主题色 */
-$primary-color: #4A90E2;
-$success-color: #50C878;
-$warning-color: #FF6B6B;
+/* 主题色 - 渐变蓝紫系 */
+$primary-color: #6366F1;
+$primary-light: #818CF8;
+$primary-dark: #4F46E5;
+$success-color: #10B981;
+$success-light: #34D399;
+$warning-color: #F59E0B;
+$error-color: #EF4444;
 
 /* 文字色 */
-$text-color: #333333;
-$text-secondary: #666666;
-$text-light: #999999;
+$text-color: #1F2937;
+$text-secondary: #4B5563;
+$text-light: #9CA3AF;
+$text-muted: #D1D5DB;
 
 /* 背景色 */
-$bg-color: #F5F7FA;
-$border-color: #E5E5E5;
+$bg-color: #F9FAFB;
+$bg-card: #FFFFFF;
+$bg-elevated: #FFFFFF;
+$border-color: #E5E7EB;
+
+/* 阴影 */
+$shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+$shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+$shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+$shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+$shadow-primary: 0 10px 40px -10px rgba(99, 102, 241, 0.4);
 
 /* 间距 */
 $spacing-xs: 8rpx;
@@ -20,8 +34,17 @@ $spacing-sm: 16rpx;
 $spacing-md: 24rpx;
 $spacing-lg: 32rpx;
 $spacing-xl: 40rpx;
+$spacing-2xl: 64rpx;
 
 /* 圆角 */
-$radius-sm: 8rpx;
-$radius-md: 16rpx;
-$radius-lg: 24rpx;
+$radius-sm: 12rpx;
+$radius-md: 20rpx;
+$radius-lg: 28rpx;
+$radius-xl: 40rpx;
+$radius-full: 9999rpx;
+
+/* 渐变 */
+$gradient-primary: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+$gradient-success: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+$gradient-warm: linear-gradient(135deg, #F59E0B 0%, #F97316 100%);
+$gradient-cool: linear-gradient(135deg, #06B6D4 0%, #3B82F6 100%);

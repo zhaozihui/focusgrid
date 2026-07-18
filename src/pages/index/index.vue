@@ -143,7 +143,7 @@
           <view class="game-cards">
             <view class="game-card" @click="goGame('stroop')">
               <view class="game-visual stroop">
-                <text class="stroop-demo" style="color: #3B82F6;">红</text>
+                <text class="stroop-demo" style="color: #FBBF24;">红</text>
               </view>
               <view class="game-info">
                 <text class="game-name">色词测试</text>
@@ -504,6 +504,7 @@ const goGame = (type: string) => {
 /* 主内容 */
 .main-content {
   padding: 0 24rpx;
+  padding-top: 100rpx;
   padding-bottom: 140rpx;
 }
 

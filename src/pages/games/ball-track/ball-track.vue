@@ -1,5 +1,10 @@
 <template>
   <view class="container">
+    <!-- 返回首页按钮（仅在选择页面显示） -->
+    <view v-if="!isPlaying" class="back-btn" @click="goHome">
+      <text class="back-icon">←</text>
+    </view>
+
     <!-- 难度选择 -->
     <view v-if="!isPlaying" class="difficulty-select">
       <view class="header-visual">
@@ -410,6 +415,10 @@ const quitGame = () => {
   isPlaying.value = false
 }
 
+const goHome = () => {
+  uni.switchTab({ url: '/pages/index/index' })
+}
+
 onUnmounted(() => {
   if (moveTimer) clearInterval(moveTimer)
   if (phaseTimer) clearTimeout(phaseTimer)
@@ -422,12 +431,35 @@ onUnmounted(() => {
   background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%);
 }
 
+/* 返回按钮 */
+.back-btn {
+  position: fixed;
+  top: 80rpx;
+  left: 32rpx;
+  width: 72rpx;
+  height: 72rpx;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+.back-icon {
+  font-size: 36rpx;
+  color: #F59E0B;
+  font-weight: bold;
+}
+
 /* 难度选择 */
 .difficulty-select {
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 32rpx;
+  padding-top: 160rpx;
 }
 
 .header-visual {
@@ -570,6 +602,7 @@ onUnmounted(() => {
   flex-direction: column;
   align-items: center;
   padding: 32rpx 24rpx;
+  padding-top: 160rpx;
   min-height: 100vh;
 }
 

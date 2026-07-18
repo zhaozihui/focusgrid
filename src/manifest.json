@@ -1,35 +1,41 @@
 {
-  "name": "focusgrid",
-  "appid": "__UNI__FOCUSGRID",
-  "description": "前额叶训练小程序",
-  "versionName": "1.0.0",
-  "versionCode": "100",
-  "transformPx": false,
-  "mp-weixin": {
-    "appid": "wxXXXXXXXXXXXXXXXX",
-    "setting": {
-      "urlCheck": false,
-      "es6": true,
-      "postcss": true,
-      "minified": true
+    "name" : "focusgrid",
+    "appid" : "__UNI__924E2DC",
+    "description" : "前额叶训练小程序",
+    "versionName" : "1.0.0",
+    "versionCode" : "100",
+    "transformPx" : false,
+    "mp-weixin" : {
+        "appid" : "wxXXXXXXXXXXXXXXXX",
+        "setting" : {
+            "urlCheck" : false,
+            "es6" : true,
+            "postcss" : true,
+            "minified" : true
+        },
+        "usingComponents" : true,
+        "permission" : {
+            "scope.userLocation" : {
+                "desc" : "用于排行榜功能"
+            }
+        },
+        "requiredPrivateInfos" : [],
+        "cloudfunctionRoot" : "cloudfunctions/"
     },
-    "usingComponents": true,
-    "permission": {
-      "scope.userLocation": {
-        "desc": "用于排行榜功能"
-      }
+    "h5" : {
+        "title" : "专注力训练",
+        "router" : {
+            "mode" : "hash"
+        }
     },
-    "requiredPrivateInfos": [],
-    "cloudfunctionRoot": "cloudfunctions/"
-  },
-  "h5": {
-    "title": "专注力训练",
-    "router": {
-      "mode": "hash"
-    }
-  },
-  "app-plus": {
-    "usingComponents": true
-  },
-  "vueVersion": "3"
+    "app-plus" : {
+        "usingComponents" : true,
+        "distribute" : {
+            "ios" : {
+                "dSYMs" : false
+            }
+        }
+    },
+    "vueVersion" : "3",
+    "locale" : "auto"
 }
