@@ -71,6 +71,14 @@
         <text class="stroop-word" :style="{ color: currentColor }">{{ currentWord }}</text>
       </view>
 
+      <!-- 倒计时 -->
+      <view class="countdown-bar">
+        <view class="countdown-track">
+          <view class="countdown-fill" :style="{ width: countdownPercent + '%' }"></view>
+        </view>
+        <text class="countdown-text">{{ countdown.toFixed(1) }}s</text>
+      </view>
+
       <!-- 颜色按钮 -->
       <view class="color-buttons">
         <view
@@ -90,7 +98,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onUnmounted } from 'vue'
+import { onBackPress } from '@dcloudio/uni-app'
 import { useGameStore, type Difficulty } from '@/stores/game'
 import { useUserStore } from '@/stores/user'
 
@@ -108,10 +117,10 @@ const colorOptions = [
 ]
 
 const difficulties = {
-  easy: { name: '入门', rounds: 10 },
-  normal: { name: '标准', rounds: 20 },
-  hard: { name: '高阶', rounds: 30 },
-  extreme: { name: '极限', rounds: 50 }
+  easy: { name: '入门', rounds: 10, timeLimit: 5 },
+  normal: { name: '标准', rounds: 20, timeLimit: 4 },
+  hard: { name: '高阶', rounds: 30, timeLimit: 3 },
+  extreme: { name: '极限', rounds: 50, timeLimit: 2 }
 }
 
 // 游戏状态
@@ -121,6 +130,12 @@ const score = ref(0)
 const errorCount = ref(0)
 const currentRound = ref(0)
 const totalRounds = computed(() => difficulties[selectedDifficulty.value].rounds)
+const timeLimit = computed(() => difficulties[selectedDifficulty.value].timeLimit)
+
+// 倒计时
+const countdown = ref(0)
+const countdownPercent = computed(() => (countdown.value / timeLimit.value) * 100)
+let countdownTimer: ReturnType<typeof setInterval> | null = null
 
 // 当前题目
 const currentWord = ref('')
@@ -143,6 +158,36 @@ const generateQuestion = () => {
   currentWord.value = colorOptions[wordIndex].name
   currentColorName.value = colorOptions[colorIndex].name
   currentColor.value = colorOptions[colorIndex].value
+
+  // 开始倒计时
+  startCountdown()
+}
+
+const startCountdown = () => {
+  if (countdownTimer) clearInterval(countdownTimer)
+  countdown.value = timeLimit.value
+
+  countdownTimer = setInterval(() => {
+    countdown.value = Math.round((countdown.value - 0.1) * 10) / 10
+    if (countdown.value <= 0) {
+      countdown.value = 0
+      handleTimeout()
+    }
+  }, 100)
+}
+
+const handleTimeout = () => {
+  if (countdownTimer) clearInterval(countdownTimer)
+  errorCount.value++
+  score.value = Math.max(0, score.value - 5)
+  uni.vibrateShort({ type: 'medium' })
+
+  if (currentRound.value >= totalRounds.value) {
+    endGame()
+  } else {
+    currentRound.value++
+    generateQuestion()
+  }
 }
 
 const startGame = () => {
@@ -157,6 +202,8 @@ const startGame = () => {
 }
 
 const handleColorClick = (colorName: string) => {
+  if (countdownTimer) clearInterval(countdownTimer)
+
   if (colorName === currentColorName.value) {
     score.value += 10
     uni.vibrateShort({ type: 'light' })
@@ -175,6 +222,7 @@ const handleColorClick = (colorName: string) => {
 }
 
 const endGame = () => {
+  if (countdownTimer) clearInterval(countdownTimer)
   const timeSeconds = Math.floor((Date.now() - startTime) / 1000)
 
   gameStore.endGame({
@@ -194,12 +242,26 @@ const endGame = () => {
 }
 
 const quitGame = () => {
+  if (countdownTimer) clearInterval(countdownTimer)
   isPlaying.value = false
 }
 
 const goHome = () => {
   uni.switchTab({ url: '/pages/index/index' })
 }
+
+// 拦截系统返回，游戏进行中返回选择页面
+onBackPress(() => {
+  if (isPlaying.value) {
+    quitGame()
+    return true
+  }
+  return false
+})
+
+onUnmounted(() => {
+  if (countdownTimer) clearInterval(countdownTimer)
+})
 </script>
 
 <style scoped>
@@ -437,6 +499,39 @@ const goHome = () => {
 .word-display .stroop-word {
   font-size: 96rpx;
   font-weight: 800;
+}
+
+/* 倒计时 */
+.countdown-bar {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 40rpx;
+  width: 80%;
+  max-width: 400rpx;
+}
+
+.countdown-track {
+  flex: 1;
+  height: 12rpx;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.countdown-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10B981 0%, #34D399 100%);
+  border-radius: 6rpx;
+  transition: width 0.1s linear;
+}
+
+.countdown-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #EF4444;
+  min-width: 60rpx;
+  text-align: right;
 }
 
 .color-buttons {

@@ -115,6 +115,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onUnmounted } from 'vue'
+import { onBackPress } from '@dcloudio/uni-app'
 import { useGameStore, type Difficulty } from '@/stores/game'
 import { useUserStore } from '@/stores/user'
 
@@ -256,6 +257,15 @@ const quitGame = () => {
 const goHome = () => {
   uni.switchTab({ url: '/pages/index/index' })
 }
+
+// 拦截系统返回，游戏进行中返回选择页面
+onBackPress(() => {
+  if (isPlaying.value) {
+    quitGame()
+    return true
+  }
+  return false
+})
 
 onUnmounted(() => {
   if (showTimer) clearTimeout(showTimer)

@@ -55,20 +55,21 @@
     <view v-else class="game-area">
       <!-- 顶部状态栏 -->
       <view class="status-bar">
-        <view class="status-item">
+        <view class="status-item"></view>
+        <view class="status-center">
           <text class="status-label">用时</text>
           <text class="status-value time">{{ formatTime(elapsedTime) }}</text>
-        </view>
-        <view class="status-center">
-          <view class="progress-ring">
-            <text class="progress-num">{{ currentTarget - 1 }}</text>
-            <text class="progress-total">/ {{ totalNumbers }}</text>
-          </view>
         </view>
         <view class="status-item">
           <text class="status-label">错误</text>
           <text class="status-value errors">{{ errorCount }}</text>
         </view>
+      </view>
+
+      <!-- 进度显示 -->
+      <view class="progress-display">
+        <text class="progress-num">{{ currentTarget - 1 }}</text>
+        <text class="progress-total">/ {{ totalNumbers }}</text>
       </view>
 
       <!-- 方格区域 -->
@@ -103,6 +104,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onUnmounted } from 'vue'
+import { onBackPress } from '@dcloudio/uni-app'
 import { useGameStore, type Difficulty } from '@/stores/game'
 import { useUserStore } from '@/stores/user'
 
@@ -244,6 +246,15 @@ const quitGame = () => {
 const goHome = () => {
   uni.switchTab({ url: '/pages/index/index' })
 }
+
+// 拦截系统返回，游戏进行中返回选择页面
+onBackPress(() => {
+  if (isPlaying.value) {
+    quitGame()
+    return true
+  }
+  return false
+})
 
 onUnmounted(() => {
   if (timer) clearInterval(timer)
@@ -463,6 +474,7 @@ onUnmounted(() => {
 }
 
 .status-value.time {
+  font-size: 48rpx;
   color: #3B82F6;
 }
 
@@ -472,23 +484,29 @@ onUnmounted(() => {
 
 .status-center {
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.progress-ring {
+/* 进度显示 */
+.progress-display {
   display: flex;
   align-items: baseline;
+  justify-content: center;
+  margin-bottom: 32rpx;
 }
 
 .progress-num {
-  font-size: 48rpx;
+  font-size: 72rpx;
   font-weight: 800;
   color: #3B82F6;
 }
 
 .progress-total {
-  font-size: 28rpx;
+  font-size: 36rpx;
   color: #9CA3AF;
-  margin-left: 4rpx;
+  margin-left: 8rpx;
 }
 
 /* 方格容器 */

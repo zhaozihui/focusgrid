@@ -144,13 +144,15 @@
         </view>
       </view>
 
-      <button class="btn-next" @click="nextRound">{{ isCorrect ? '继续挑战' : '重新开始' }}</button>
+      <button class="btn-next" @click="nextRound">{{ isCorrect ? '继续挑战' : '重新挑战' }}</button>
+      <button class="btn-quit" @click="quitGame">结束训练</button>
     </view>
   </view>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onUnmounted } from 'vue'
+import { onBackPress } from '@dcloudio/uni-app'
 import { useGameStore, type Difficulty } from '@/stores/game'
 import { useUserStore } from '@/stores/user'
 
@@ -266,7 +268,9 @@ const nextRound = () => {
     )
     showSequence()
   } else {
-    endGame()
+    // 重新开始当前难度
+    currentDigits.value = difficulties[selectedDifficulty.value].startDigits
+    showSequence()
   }
 }
 
@@ -298,6 +302,19 @@ const quitGame = () => {
 const goHome = () => {
   uni.switchTab({ url: '/pages/index/index' })
 }
+
+// 拦截系统返回，游戏进行中返回选择页面
+onBackPress(() => {
+  if (isPlaying.value) {
+    quitGame()
+    return true
+  }
+  return false
+})
+
+onUnmounted(() => {
+  if (showTimer) clearTimeout(showTimer)
+})
 </script>
 
 <style scoped>
@@ -535,11 +552,12 @@ const goHome = () => {
 
 .status-bar {
   display: flex;
-  justify-content: space-around;
+  justify-content: center;
+  gap: 80rpx;
   width: 100%;
   background: #FFFFFF;
   border-radius: 24rpx;
-  padding: 24rpx;
+  padding: 32rpx;
   margin-bottom: 40rpx;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
@@ -550,15 +568,15 @@ const goHome = () => {
 
 .status-label {
   display: block;
-  font-size: 24rpx;
+  font-size: 28rpx;
   color: #9CA3AF;
-  margin-bottom: 8rpx;
+  margin-bottom: 12rpx;
 }
 
 .status-value {
-  font-size: 36rpx;
+  font-size: 56rpx;
   font-weight: 800;
-  color: #1F2937;
+  color: #8B5CF6;
 }
 
 /* 数字显示 */
@@ -771,5 +789,16 @@ const goHome = () => {
   font-size: 32rpx;
   font-weight: 600;
   box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+}
+
+.result-area .btn-quit {
+  margin-top: 20rpx;
+  background: #FFFFFF;
+  color: #6B7280;
+  border: none;
+  border-radius: 20rpx;
+  padding: 20rpx 48rpx;
+  font-size: 28rpx;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 </style>
